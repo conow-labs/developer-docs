@@ -150,6 +150,9 @@ das Gerät:
 - Die Verifizierung ist zu wiederholen, nachdem der Modbus-Schalter in der App
   erneut aktiviert wurde, nachdem sich die MAC-Adresse des Adapters geändert
   hat oder nach einer manuellen Aktualisierung.
+- **WLAN-Wechsel:** wechselt das Gerät das WLAN, ändert sich seine IP-Adresse —
+  aktualisiere die Verbindungsadresse des Masters auf die aktuelle IP des
+  Geräts, bevor du erneut zugreifst.
 - Das Gerät fordert die Verifizierung an, indem es Anforderungen mit einer
   **Modbus-Exception** beantwortet — eine verbundene, aber unverifizierte
   Anfrage erhält einen Verifizierungsfehler, während ein nicht verbundener
@@ -692,7 +695,7 @@ Abschnitten.
 | Gerät antwortet gar nicht | Modbus-Schalter in der App aktiviert; Slave-Adresse / Unit-ID entspricht dem aktuellen Wert in 9984 | bei deaktiviertem Schalter werden RTU-Lese- und -Schreibzugriffe mit Exception 0x06 beantwortet ([6.1 Modbus-Exception-Codes](#61-modbus-exception-codes)); Standard 0xA0 ([Übertragungsparameter](#übertragung-und-verbindungsparameter)) |
 | RTU zeitweise ohne Antwort oder CRC-Fehler | CRC-16-Berechnung (Polynom 0xA001) und serielle Parameter 38400-8-N-1 | Frames mit falschem CRC werden verworfen, ohne zu antworten — prüfe zuerst das CRC, dann Verdrahtung und Adresse |
 | Keine Antwort beim Lesen von 128 Registern oder mehr | Anfrage länger als 127 Register? | FC 0x03 bedient höchstens 127 Register pro Anfrage ([Lesebegrenzung](#übertragung-und-verbindungsparameter)) |
-| TCP ohne Antwort, Verifizierungsfehler oder Schreibzugriffe ohne Wirkung | zuerst TCP-Schalter, Netzwerk und Unit-ID; ein Verifizierungsfehler bedeutet: Verifizierung über 9985–9986 wiederholen; auch nach der Verifizierung abgelehnte Schreibzugriffe — RTU-Schreib-Prioritätsregel prüfen | nicht verbundene Endpunkte bleiben stumm; verbundene, aber unverifizierte Anfragen erhalten einen Verifizierungsfehler ([Bestätigungscode](#bestätigungscode-direktes-modbus-tcp-all-in-one-geräte), [Gleichzeitiges RTU und TCP](#gleichzeitiges-rtu-und-tcp-schreib-priorität)) |
+| TCP ohne Antwort, Verifizierungsfehler oder Schreibzugriffe ohne Wirkung | zuerst TCP-Schalter, Netzwerk und Unit-ID; ein Verifizierungsfehler bedeutet: Verifizierung über 9985–9986 wiederholen; auch nach der Verifizierung abgelehnte Schreibzugriffe — RTU-Schreib-Prioritätsregel prüfen | nicht verbundene Endpunkte bleiben stumm; verbundene, aber unverifizierte Anfragen erhalten einen Verifizierungsfehler; nach einem WLAN-Wechsel ändert sich die IP-Adresse des Geräts — mit der neuen IP-Adresse verbinden ([Bestätigungscode](#bestätigungscode-direktes-modbus-tcp-all-in-one-geräte), [Gleichzeitiges RTU und TCP](#gleichzeitiges-rtu-und-tcp-schreib-priorität)) |
 | Schreibzugriff ignoriert oder mit Exception beantwortet | geschriebener Wert innerhalb des Registerbereichs? | Schreibzugriffe außerhalb des Bereichs werden mit Exception 0x03 abgelehnt ([6.1 Modbus-Exception-Codes](#61-modbus-exception-codes)) |
 | Geräneverhalten ändert sich nach dem Trennen | Watchdog 10114 aktiviert? | bei 10114 = 0 behält das Gerät seinen Betriebsmodus; mit gesetztem Timeout fällt es in den CONOW-Plattformmodus von vor dem Aktivieren des Modbus-Dienstes zurück ([Hinweise](#5-wichtige-hinweise)) |
 

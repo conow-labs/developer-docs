@@ -143,6 +143,9 @@ connecting over TCP, write the 8-character hexadecimal verification code
   lockout to end, then read a fresh code from the App and write it again.
 - Verification has to be repeated after the Modbus switch is re-enabled in the
   App, after the adapter's MAC address changes, or after a manual refresh.
+- **Wi-Fi change:** when the device switches to a different Wi-Fi network, its
+  IP address changes — update the master's connection address to the device's
+  current IP before connecting again.
 - The device asks for verification by answering requests with a **Modbus
   exception** — a connected but unverified request gets a verification error,
   while an unconnected endpoint stays silent; do not mix up the two cases. Once
@@ -666,7 +669,7 @@ sections.
 | Device answers nothing | Modbus switch enabled in the App; slave address / unit ID matches the current value at 9984 | with the switch off, RTU reads and writes are answered with exception 0x06 ([6.1 Modbus exception codes](#61-modbus-exception-codes)); default 0xA0 ([transport parameters](#transport-and-connection-parameters)) |
 | RTU intermittent no-reply or CRC errors | CRC-16 calculation (polynomial 0xA001) and the serial parameters 38400-8-N-1 | wrong-CRC frames are dropped with no reply — check the CRC first, then confirm wiring and the address |
 | No reply when reading 128 registers or more | request longer than 127 registers | FC 0x03 serves at most 127 registers per request ([read size limit](#transport-and-connection-parameters)) |
-| TCP no reply, verification error, or writes without effect | TCP switch, network, and unit ID first; a verification error means redoing the 9985–9986 verification; writes still rejected after verification — check the RTU write-priority rule | unconnected endpoints stay silent; connected-but-unverified requests get a verification error ([verification code](#verification-code-modbus-tcp-direct-all-in-one-machines), [Concurrent RTU and TCP](#concurrent-rtu-and-tcp-write-priority)) |
+| TCP no reply, verification error, or writes without effect | TCP switch, network, and unit ID first; a verification error means redoing the 9985–9986 verification; writes still rejected after verification — check the RTU write-priority rule | unconnected endpoints stay silent; connected-but-unverified requests get a verification error; after a Wi-Fi change the device IP address changes — connect to the new IP ([verification code](#verification-code-modbus-tcp-direct-all-in-one-machines), [Concurrent RTU and TCP](#concurrent-rtu-and-tcp-write-priority)) |
 | Write ignored or answered with an exception | written value inside the register range | out-of-range writes are rejected with exception 0x03 ([6.1 Modbus exception codes](#61-modbus-exception-codes)) |
 | Device behavior changes after a disconnect | watchdog 10114 enabled? | with 10114 = 0 the device keeps its work mode; with a timeout set it falls back to the CONOW platform mode from before the Modbus service was enabled ([notes](#5-important-notes)) |
 

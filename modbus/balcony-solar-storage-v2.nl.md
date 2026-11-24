@@ -147,6 +147,9 @@ Verbind via TCP en schrijf daarna de 8-tekens hexadecimale verificatiecode
 - Verificatie moet opnieuw worden gedaan nadat de Modbus-schakelaar in de app
   opnieuw is ingeschakeld, nadat het MAC-adres van de adapter wijzigt, of na
   een handmatige verversing.
+- **Wi-Fi-wijziging:** wisselt het apparaat van Wi-Fi-netwerk, dan verandert
+  het IP-adres — werk het verbindingsadres van de master bij naar het huidige
+  IP-adres van het apparaat voordat je opnieuw verbindt.
 - Het apparaat vraagt om verificatie door verzoeken te beantwoorden met een
   **Modbus-exception** — een verbonden maar ongeverifieerd verzoek krijgt een
   verificatiefout, terwijl een niet-verbonden endpoint stil blijft; verwissel
@@ -685,7 +688,7 @@ secties.
 | Apparaat antwoordt helemaal niet | Modbus-schakelaar ingeschakeld in de app; slave-adres / unit-ID komt overeen met de huidige waarde in 9984 | met de schakelaar uit worden RTU-lees- en schrijfopdrachten beantwoord met exception 0x06 ([6.1 Modbus-exceptioncodes](#61-modbus-exceptioncodes)); standaard 0xA0 ([transportparameters](#transport--en-verbindingsparameters)) |
 | RTU soms geen antwoord of CRC-fouten | CRC-16-berekening (polynoom 0xA001) en de seriële parameters 38400-8-N-1 | frames met een verkeerde CRC worden genegeerd zonder antwoord — controleer eerst de CRC, controleer daarna bedrading en adres |
 | Geen antwoord bij het lezen van 128 registers of meer | verzoek langer dan 127 registers? | FC 0x03 bedient maximaal 127 registers per verzoek ([leeslimiet](#transport--en-verbindingsparameters)) |
-| TCP geen antwoord, verificatiefout of schrijfacties zonder effect | eerst TCP-schakelaar, netwerk en unit-ID; een verificatiefout betekent: de verificatie via 9985–9986 opnieuw doen; ook na verificatie geweigerde schrijfacties — controleer de RTU-schrijfprioriteitsregel | niet-verbonden endpoints blijven stil; verbonden maar ongeverifieerde verzoeken krijgen een verificatiefout ([verificatiecode](#verificatiecode-directe-modbus-tcp-all-in-one-apparaten), [Gelijktijdige RTU en TCP](#gelijktijdige-rtu-en-tcp-schrijfprioriteit)) |
+| TCP geen antwoord, verificatiefout of schrijfacties zonder effect | eerst TCP-schakelaar, netwerk en unit-ID; een verificatiefout betekent: de verificatie via 9985–9986 opnieuw doen; ook na verificatie geweigerde schrijfacties — controleer de RTU-schrijfprioriteitsregel | niet-verbonden endpoints blijven stil; verbonden maar ongeverifieerde verzoeken krijgen een verificatiefout; na een wifi-wijziging verandert het IP-adres van het apparaat — verbind met het nieuwe IP-adres ([verificatiecode](#verificatiecode-directe-modbus-tcp-all-in-one-apparaten), [Gelijktijdige RTU en TCP](#gelijktijdige-rtu-en-tcp-schrijfprioriteit)) |
 | Schrijfactie genegeerd of met exception beantwoord | geschreven waarde binnen het registerbereik? | schrijfacties buiten het bereik worden geweigerd met exception 0x03 ([6.1 Modbus-exceptioncodes](#61-modbus-exceptioncodes)) |
 | Apparaatgedrag verandert na loskoppelen | watchdog 10114 ingeschakeld? | bij 10114 = 0 behoudt het apparaat zijn bedrijfsmodus; met een ingestelde timeout valt het terug op de CONOW-platformmodus van vóór het inschakelen van de Modbus-service ([opmerkingen](#5-belangrijke-opmerkingen)) |
 
