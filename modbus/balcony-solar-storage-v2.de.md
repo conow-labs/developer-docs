@@ -4,7 +4,7 @@
 > **Gilt für:** Geräte, deren Firmware auf den Firmware-Version-Registern
 > 10062–10063 antwortet (siehe [Firmware-Versionsprüfung](#firmware-versionsprüfung)).
 > Dies sind die **v2-Registeradressen**. Die Mindest-Firmware-Version unterscheidet
-> sich je Modell: Lyra Serie 1.01.16, CBE2000 Pro 1.02.18, Atlas 6000 AC 1.01.09
+> sich je Modell: Lyra Serie 1.01.18, CBE2000 Pro 1.02.20, Atlas 6000 AC 1.01.11
 > oder neuer. Firmware unter diesen Versionen: verwende
 > [balcony-solar-storage.de.md](balcony-solar-storage.de.md)
 > (v1-Registerübersicht).
@@ -75,9 +75,10 @@ Die beiden Registerübersichten schließen sich gegenseitig aus: Ein Gerät antw
 
 | Modell | Mindest-Firmware |
 | --- | --- |
-| Lyra Serie | 1.01.16 |
-| CBE2000 Pro | 1.02.18 |
-| Atlas 6000 AC | 1.01.09 |
+| Lyra Serie | 1.01.18 |
+| CBE2000 Pro | 1.02.20 |
+| Atlas 6000 AC | 1.01.11 |
+| Kommunikationsmodul | 1.0.22 (alle Modelle) |
 
 Firmware unter diesen Versionen verwendet standardmäßig die v1-Registeradressen. Wenn du nicht sicher bist, welche Übersicht ein Gerät verwendet, prüfe einmalig nach dem Verbinden:
 
